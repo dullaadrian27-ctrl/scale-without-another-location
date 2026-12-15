@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Without Another Location | Consulting with AJR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#9895D3;--pd:#4B4790;--pl:#F1EEFF;--lav:#DCD6FF;--g:#D09963;--gl:#FBF3EA;--ink:#1C1B22;--mut:#5E5B6E}
+{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.top{border-bottom:6px solid var(--g);padding:18px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',serif;font-style:italic;color:var(--pd);font-size:20px}
+.btn{font-family:'DM Sans';font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:4px;padding:12px 18px;cursor:pointer;background:var(--p);color:var(--ink)}
+.btn.ghost{background:#fff;border:1.5px solid var(--p)}
+.hero{padding:64px 0 40px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.hero h1{font-style:italic;font-size:clamp(40px,6vw,66px);line-height:1.04;margin:12px 0 18px}
+.hero h1 span{color:var(--pd)}
+.lead{font-size:18px;color:#3A3848;max-width:720px}
+.progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--lav);padding:12px 0}
+.bar{height:10px;background:var(--pl);border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--g));transition:width .3s}
+.ptxt{font-size:13px;color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
+section{padding:44px 0;border-bottom:1px solid #EEE}
+.exbar{background:var(--lav);border-left:6px solid var(--p);padding:14px 20px;border-radius:4px;margin-bottom:22px}
+.exbar h2{font-size:28px;font-style:italic}
+.exbar p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.callout{border:2px solid var(--g);border-radius:6px;padding:20px 24px;background:#fff;margin:18px 0}
+.quote{background:var(--pd);color:#fff;border-radius:6px;padding:26px 30px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.45;margin:22px 0}
+.quote small{display:block;font-family:'DM Sans';font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-top:10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs div{border:1px solid var(--lav);border-radius:6px;padding:18px 20px}
+.vs div:last-child{border:2px solid var(--p);background:var(--pl)}
+.vs b{font-family:'Playfair Display';font-size:20px;display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);border-bottom:2px solid var(--g);padding:8px 6px}
+td{border-bottom:1px solid #EEE;padding:10px 6px;vertical-align:top}
+td.c{text-align:center;width:90px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--p);cursor:pointer}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--lav);border-radius:4px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--p);border-color:var(--p)}
+textarea{min-height:70px;resize:vertical}
+.cat{margin-top:30px}
+.cat h3{font-size:24px;color:var(--pd)}
+.cat .why{color:var(--mut);font-size:15px;margin:2px 0 10px}
+.idea b{font-weight:700}
+.idea span{display:block;color:var(--mut);font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.calc label{font-size:13px;font-weight:700;color:var(--pd)}
+.result{margin-top:16px;padding:16px 20px;border-radius:6px;background:var(--gl);border-left:6px solid var(--g);font-size:16px}
+.top3{display:grid;gap:16px}
+.top3 .row{border:1px solid var(--lav);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr 160px;gap:10px}
+.top3 .n{grid-column:1/-1;font-family:'Playfair Display';font-style:italic;font-size:20px;color:var(--g)}
+.cta{background:var(--p);text-align:center;padding:60px 24px}
+.cta h2{font-size:clamp(30px,4.5vw,46px);font-style:italic}
+.cta p{font-size:17px;max-width:620px;margin:12px auto 22px}
+.cta .btn{background:var(--ink);color:#fff}
+footer{border-top:6px solid var(--g);padding:24px 0;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pd)}
+.saved{font-size:12px;color:var(--g)}
+@media(max-width:700px){.vs,.calc{grid-template-columns:1fr}.top3 .row{grid-template-columns:1fr}td.c{width:60px}}
+@media print{.progress,.top .btn,.noprint{display:none!important}section{break-inside:avoid-page}.quote{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12px}.cta{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<span class="brand">Consulting with AJR</span>
+<button class="btn" onclick="window.print()">Download PDF</button>
+</div></header>
+<div class="progress"><div class="wrap">
+<div class="bar"><i id="bar"></i></div>
+<div class="ptxt"><span id="ptxt">0 of 0 completed</span><span class="saved" id="saved">Your answers save automatically</span></div>
+</div></div>
+<div class="wrap">
+<div class="hero">
+<div class="eyebrow">Childcare CEO Playbook</div>
+<h1>Scale <span>without</span> another location.</h1>
+<p class="lead">Some of you want a second site. Some of you never do. Both are valid. Either way, the CEO question is the same: <b>how do you bring in more revenue without your costs rising right alongside it?</b> This playbook walks you through 40 ways childcare owners are doing exactly that, so you can pick the ones that fit your business and put them on your 2027 calendar.</p>
+</div>
+<!-- 1 -->
+<section>
+<div class="exbar"><h2>Growth vs. Scaling</h2><p>Know which one you're actually doing.</p></div>
+<div class="vs">
+<div><b>Growth</b>Revenue goes up, and costs go up at about the same rate. Another classroom means another teacher, more supplies, more payroll. You're bigger, but you're not necessarily keeping more.</div>
+<div><b>Scaling</b>Revenue goes up faster than costs. You use systems, technology, your team's talent and the space you already pay for to serve more people or sell more, without adding cost at the same pace.</div>
+</div>
+<div class="quote">"Expanding isn't always another location. I'm going to scale the business and find another stream of income... without another childcare location."<small>Aliya Johnson-Roberts</small></div>
+<div class="callout"><b>From my own building:</b> When we opened our second site, the goal was quality care and room for my team to grow. I didn't plan on space rental. Today, renting our space is a real revenue stream, and I'm still finding new ways to put that building to work. Your next stream may already be sitting inside your walls.</div>
+</section>
+<!-- 2 -->
+<section>
+<div class="exbar"><h2>The Scaling Check</h2><p>Plug in your numbers. Are you growing, or scaling?</p></div>
+<div class="calc">
+<div><label>Revenue last year ($)</label><input type="number" data-k="rev1" oninput="calc()"></div>
+<div><label>Revenue this year ($)</label><input type="number" data-k="rev2" oninput="calc()"></div>
+<div><label>Expenses last year ($)</label><input type="number" data-k="exp1" oninput="calc()"></div>
+<div><label>Expenses this year ($)</label><input type="number" data-k="exp2" oninput="calc()"></div>
+</div>
+<div class="result" id="calcres">Enter all four numbers to see your result.</div>
+</section>
+<!-- 3 -->
+<section>
+<div class="exbar"><h2>Before You Pursue This: Are You Ready?</h2><p>Be honest. New revenue on a shaky foundation just adds more weight to carry.</p></div>
+<table>
+<tr><th>Readiness check</th><th class="c">Yes</th></tr>
+<tr><td><b>Strong systems.</b> Your enrollment, billing and daily operations run without you touching every step.</td><td class="c"><input type="checkbox" data-k="r1"></td></tr>
+<tr><td><b>Staff consistency.</b> Turnover is under control and your team shows up reliably.</td><td class="c"><input type="checkbox" data-k="r2"></td></tr>
+<tr><td><b>Curriculum with fidelity.</b> Your staff can carry out your curriculum well, even when you're not in the room.</td><td class="c"><input type="checkbox" data-k="r3"></td></tr>
+<tr><td><b>Active supervision.</b> Your leaders supervise and coach consistently, not just when there's a problem.</td><td class="c"><input type="checkbox" data-k="r4"></td></tr>
+<tr><td><b>Strong financials and budgets.</b> You have a budget, you close your books monthly, and you know your numbers.</td><td class="c"><input type="checkbox" data-k="r5"></td></tr>
+<tr><td><b>Compliance posture.</b> You're inspection-ready today, and you've checked that any new use of your space or staff fits your license, lease, zoning and insurance.</td><td class="c"><input type="checkbox" data-k="r6"></td></tr>
+</table>
+<div class="result" id="readyres" style="margin-top:16px">Check the statements that are true for you today.</div>
+</section>
+<!-- 4 -->
+<section>
+<div class="exbar"><h2>40 Ways to Increase Revenue Without Another Location</h2><p>Check <b>Doing it</b> if you already offer it (some of you are giving these away for free). Check <b>Explore</b> if it's worth a closer look.</p></div>
+<div id="ideas"></div>
+</section>
+<!-- 5 -->
+<section>
+<div class="exbar"><h2>Your Top 3 for 2027</h2><p>Don't try all of them. Pick three. Name the first step and put a date on it.</p></div>
+<div class="top3" id="top3"></div>
+<div style="margin-top:20px"><label style="font-weight:700;color:var(--pd);font-size:14px">What's one thing you're already doing that you should be charging for?</label><textarea data-k="charge"></textarea></div>
+</section>
+</div>
+<div class="cta">
+<div class="eyebrow" style="color:var(--ink)">Want more conversations like this?</div>
+<h2>Join me in the room.</h2>
+<p><b>Look Back. Build Forward.</b> The Full Circle CEO AJR Experience. Saturday, January 9, 2027 in Philadelphia. We build your 2027 plan at the table, with my CFO in the room and a small group of childcare CEOs doing the work with you.</p>
+<a class="btn noprint" href="https://consultingwithajr.com" target="_blank" rel="noopener">Save My Seat</a>
+</div>
+<footer>consultingwithajr.com · Aliya Johnson-Roberts</footer>
+<script>
+const IDEAS=[
+["Automate what you already do","Every hour you take back is an hour you can spend on revenue.",[
+["Online enrollment and e-signed paperwork","Families enroll from their phone. Your office stops chasing forms."],
+["Autopay tuition with automatic late fees","Collect on time, every time, without awkward conversations."],
+["Automated waitlist follow-up","A short email series keeps waitlisted families warm so open seats fill fast."],
+["Online tour booking","Families pick a time. You stop playing phone tag."],
+["AI for newsletters, parent updates and first drafts","Use AI tools to draft the writing your team spends hours on."],
+["Digital attendance tied to billing and subsidy","Fewer missed billable days and cleaner subsidy reporting."]
+]],
+["Services you may already offer (for free)","Look at what families already ask you for.",[
+["Before- and after-school care","Fill seats in the hours your building is already open."],
+["Summer camp and school-break camps","Snow days, holidays and in-service days are paid days for working parents."],
+["Parents' night out","A Friday or Saturday evening families will happily book monthly."],
+["Enrichment add-ons","Music, dance, STEM, language or sports for an added monthly fee, taught in-house or by a partner."],
+["Kindergarten readiness or tutoring","A paid program for families who want an extra push before school."],
+["Backup and drop-in care","Sell short-term seats when you have them."],
+["Diaper, wipe or meal plans","A convenience fee families gladly pay so they don't have to pack it."],
+["Picture days and keepsakes","Photo days, portfolios and graduation packages."]
+]],
+["Leverage your talent","Your team knows things other programs pay to learn.",[
+["Training hub for other programs","Host CPR, First Aid, CDA or professional development for staff from other centers."],
+["Shared substitute pool","Charge partner programs for access to trained, cleared substitutes."],
+["Director and staff mentoring","Your strongest leaders mentor newer directors for a fee."],
+["Curriculum and lesson plan packages","Package what your team created and license it."],
+["Parent workshops","Paid workshops on potty training, behavior or getting ready for kindergarten."]
+]],
+["Leverage your space","You pay for that building 24/7. Make it earn more than 10 hours a day.",[
+["Evening and weekend room rental","Meetings, trainings, community groups and faith groups."],
+["Birthday party packages","Use your gym, multipurpose room or playground on weekends."],
+["Office space for partners","Rent space to speech, occupational or behavioral therapists who serve your families."],
+["Commercial kitchen rental","Rent it to caterers or meal-prep businesses when you're not cooking."],
+["Event and content space","Photo shoots, podcasts and small events."],
+["Sponsor wall or signage","Local businesses pay to be seen by your families."],
+["Hosting site for community programs","Earn rental income by hosting partner classes or clinics."]
+]],
+["Leverage your expertise","You figured it out. Other owners will pay to skip the mistakes.",[
+["Paid site visits and tours","Other owners pay to see how your systems work in real life."],
+["Templates and digital products","Your forms, handbooks, checklists and SOPs, sold online."],
+["Consulting and coaching","Teach what you've built. That's exactly how Consulting with AJR started."],
+["Speaking and training","Conferences, agencies and associations pay experienced operators to teach."]
+]],
+["Contracts and partnerships","Let someone else fill the seat, or fund it.",[
+["Employer partnerships","Companies reserve or subsidize seats for their employees."],
+["Pre-K and school district contracts","Contracted slots bring steady, predictable revenue."],
+["Head Start or Early Head Start partnerships","Layered funding can mean more revenue per seat."],
+["Grants and quality awards","Funding for quality, facilities and workforce."],
+["Licensed capacity review","Some owners find they're licensed for fewer seats than their space allows. Ask about having it re-measured."],
+["Corporate sponsors for events","Sponsors cover the costs of your family events and graduations."]
+]],
+["Price and protect what you earn","Scaling also means keeping more of each dollar.",[
+["Annual tuition review","Price based on your true cost of care, not the center down the street."],
+["Registration, supply and activity fees","Stop absorbing costs that families expect to pay."],
+["Charge for extra services","Late pickup, extended hours and extra meals."],
+["Monthly financial review","Know your numbers so every new stream actually adds profit."]
+]]
+];
+const K='ajr-scale-playbook-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));const s=document.getElementById('saved');s.textContent='Saved ✓';setTimeout(()=>s.textContent='Your answers save automatically',1200)}catch(e){}}
+let html='';let n=0;
+IDEAS.forEach((c,ci)=>{html+=`<div class="cat"><h3>${c[0]}</h3><p class="why">${c[1]}</p><table><tr><th>Idea</th><th class="c">Doing it</th><th class="c">Explore</th></tr>`;
+c[2].forEach((it,ii)=>{n++;const k=`i${ci}_${ii}`;html+=`<tr><td class="idea"><b>${it[0]}</b><span>${it[1]}</span></td><td class="c"><input type="checkbox" data-k="${k}d"></td><td class="c"><input type="checkbox" data-k="${k}e"></td></tr>`});
+html+='</table></div>'});
+html+=`<div class="cat"><h3>Your own ideas</h3><p class="why">What else could your business, team or building do?</p><textarea data-k="own" placeholder="Write your ideas here..."></textarea></div>`;
+document.getElementById('ideas').innerHTML=html;
+let t3='';for(let i=1;i<=3;i++)t3+=`<div class="row"><div class="n">#${i}</div><input type="text" data-k="t${i}a" placeholder="The idea"><input type="text" data-k="t${i}b" placeholder="My first step"><input type="text" data-k="t${i}c" placeholder="By when"></div>`;
+document.getElementById('top3').innerHTML=t3;
+const els=[...document.querySelectorAll('[data-k]')];
+els.forEach(el=>{const k=el.dataset.k;if(S[k]!==undefined){if(el.type==='checkbox')el.checked=S[k];else el.value=S[k]}
+el.addEventListener(el.type==='checkbox'?'change':'input',()=>{S[k]=el.type==='checkbox'?el.checked:el.value;save();update()})});
+function update(){
+let done=0,total=0;
+for(let ci=0;ci<IDEAS.length;ci++)for(let ii=0;ii<IDEAS[ci][2].length;ii++){total++;if(S[`i${ci}_${ii}d`]||S[`i${ci}_${ii}e`])done++}
+for(let i=1;i<=6;i++){total++;if(S['r'+i])done++}
+for(let i=1;i<=3;i++){total++;if(S[`t${i}a`])done++}
+['rev1','rev2','exp1','exp2'].forEach(k=>{total++;if(S[k])done++});
+document.getElementById('bar').style.width=(100done/total)+'%';
+document.getElementById('ptxt').textContent=`${done} of ${total} completed`;
+let r=0;for(let i=1;i<=6;i++)if(S['r'+i])r++;
+document.getElementById('readyres').innerHTML=r===6?'<b>6 of 6.</b> Your foundation is ready. Pick your top 3 and move.':r>=4?`<b>${r} of 6.</b> You're close. Strengthen the unchecked areas while you test one low-risk idea, like automation or a fee you're already absorbing.`:`<b>${r} of 6.</b> Start with your foundation. Automation and systems ideas come first, because they free up the time and margin you'll need for everything else.`;
+calc()}
+function calc(){const v=k=>parseFloat(S[k]);const a=v('rev1'),b=v('rev2'),c=v('exp1'),d=v('exp2');const el=document.getElementById('calcres');
+if(![a,b,c,d].every(x=>x>0)){el.textContent='Enter all four numbers to see your result.';return}
+const rg=(b-a)/a100,eg=(d-c)/c100;const f=x=>(x>=0?'+':'')+x.toFixed(1)+'%';
+el.innerHTML=`Revenue: <b>${f(rg)}</b> · Expenses: <b>${f(eg)}</b><br>`+(rg>eg+2?'<b>You're scaling.</b> Revenue is outpacing costs. Protect that gap and build on what's working.':rg>=eg-2?'<b>You're growing, not scaling.</b> Costs are rising right alongside revenue. Look at the automation and space ideas below.':'<b>Costs are outrunning revenue.</b> Before adding anything new, review your pricing and expenses. Start with the last section of ideas.')}
+update();
+</script>
+</body>
+</html>
